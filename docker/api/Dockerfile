@@ -97,6 +97,10 @@ WORKDIR /app
 # OpenSSL para o Prisma + corrige CVEs de OS
 RUN apk add --no-cache libc6-compat openssl && apk upgrade --no-cache
 
+# Remove toolchain npm/corepack da imagem final
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
+    /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack
+
 ENV NODE_ENV=production
 
 # Create non-root user
@@ -106,7 +110,6 @@ RUN adduser --system --uid 1001 expressjs
 # Copy production node_modules (root .pnpm store + links do pacote api)
 COPY --from=prod-deps --chown=expressjs:nodejs /app/node_modules ./node_modules
 COPY --from=prod-deps --chown=expressjs:nodejs /app/apps/api/node_modules ./apps/api/node_modules
-COPY --from=prod-deps --chown=expressjs:nodejs /app/packages/shared/node_modules ./packages/shared/node_modules
 
 # Copy built application
 COPY --from=builder --chown=expressjs:nodejs /app/apps/api/dist ./apps/api/dist
