@@ -19,7 +19,7 @@ COPY apps/api/package.json ./apps/api/
 COPY packages/shared/package.json ./packages/shared/
 
 # Install dependencies
-RUN pnpm install --frozen-lockfile
+RUN pnpm install --frozen-lockfile --filter api...
 
 # ===========================================
 # Development stage
@@ -82,15 +82,21 @@ ENV NODE_ENV=production
 RUN addgroup --system --gid 1001 nodejs
 RUN adduser --system --uid 1001 expressjs
 
+# Somente deps de producao (api + deps de workspace como @bela360/shared)
+COPY pnpm-lock.yaml pnpm-workspace.yaml package.json ./
+COPY apps/api/package.json ./apps/api/
+COPY packages/shared/package.json ./packages/shared/
+RUN pnpm install --prod --frozen-lockfile --filter api...
+
 # Copy built application
 COPY --from=builder --chown=expressjs:nodejs /app/apps/api/dist ./apps/api/dist
 COPY --from=builder --chown=expressjs:nodejs /app/apps/api/package.json ./apps/api/
 COPY --from=builder --chown=expressjs:nodejs /app/apps/api/prisma ./apps/api/prisma
-COPY --from=builder --chown=expressjs:nodejs /app/apps/api/node_modules ./apps/api/node_modules
 COPY --from=builder --chown=expressjs:nodejs /app/packages/shared/dist ./packages/shared/dist
 COPY --from=builder --chown=expressjs:nodejs /app/packages/shared/package.json ./packages/shared/
-COPY --from=builder --chown=expressjs:nodejs /app/node_modules ./node_modules
-COPY --from=builder --chown=expressjs:nodejs /app/package.json ./
+
+# Regenera o client Prisma dentro dos node_modules podados
+RUN ./node_modules/.bin/prisma generate --schema=./apps/api/prisma/schema.prisma
 
 USER expressjs
 
