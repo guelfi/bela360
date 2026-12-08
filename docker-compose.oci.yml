@@ -5,7 +5,9 @@
 # por dominio (ou subpath configuravel), alcancando os containers pelo
 # nome via rede Docker). Sem nginx proprio, sem bind de porta no host.
 #
-# Uso: docker compose -f docker-compose.oci.yml up -d --build
+# api/web SEM build local: imagens fixadas por digest via release.env
+# (IMAGE_API / IMAGE_WEB) — deploy exclusivo via oci-deploy-wrapper.
+# postgres/redis permanecem como referencia (deploy exclui via --no-deps).
 
 services:
   postgres:
@@ -43,10 +45,7 @@ services:
       - bela360-network
 
   api:
-    build:
-      context: .
-      dockerfile: docker/api/Dockerfile
-      target: production
+    image: ${IMAGE_API:?digest obrigatorio}
     container_name: bela360-api
     restart: always
     environment:
@@ -76,13 +75,7 @@ services:
       - evolution-shared
 
   web:
-    build:
-      context: .
-      dockerfile: docker/web/Dockerfile
-      target: production
-      args:
-        - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL:-/api}
-        - NEXT_BASE_PATH=${NEXT_BASE_PATH:-}
+    image: ${IMAGE_WEB:?digest obrigatorio}
     container_name: bela360-web
     restart: always
     environment:
