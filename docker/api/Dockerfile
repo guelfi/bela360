@@ -85,7 +85,7 @@ COPY apps/api/package.json ./apps/api/
 COPY packages/shared/package.json ./packages/shared/
 COPY apps/api/prisma ./apps/api/prisma
 RUN pnpm install --prod --frozen-lockfile --filter api... \
-    && ./node_modules/.bin/prisma generate --schema=./apps/api/prisma/schema.prisma
+    && cd apps/api && ./node_modules/.bin/prisma generate --schema=./prisma/schema.prisma
 
 # ===========================================
 # Production stage — node_modules + dist, sem toolchain
