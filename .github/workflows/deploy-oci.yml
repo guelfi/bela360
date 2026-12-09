@@ -7,10 +7,6 @@ on:
         description: 'Digite YES para confirmar o deploy na OCI'
         required: true
         default: ''
-  workflow_run:
-    workflows: ["CI - Build & Validate"]
-    types:
-      - completed
 
 concurrency:
   group: deploy-oci-bela360
