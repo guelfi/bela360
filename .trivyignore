@@ -1,0 +1,19 @@
+# CVEs em deps vendored dentro do pacote `prisma` (CLI) e transitivas sem resolucao
+# via pnpm.overrides. Aceitos temporariamente; revisar a cada bump do prisma.
+# Extraidos do dry_run 48137169619 (2026-12-08).
+CVE-2026-101898
+CVE-2026-101901
+CVE-2026-12143
+CVE-2026-25639
+CVE-2026-42033
+CVE-2026-42035
+CVE-2026-42043
+CVE-2026-42264
+CVE-2026-44486
+CVE-2026-44487
+CVE-2026-44488
+CVE-2026-44494
+CVE-2026-44495
+CVE-2026-44496
+CVE-2026-4867
+CVE-2026-90711
