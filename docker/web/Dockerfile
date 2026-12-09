@@ -79,6 +79,12 @@ RUN pnpm --filter web build
 # ===========================================
 FROM base AS production
 
+# Remove toolchain npm/corepack/pnpm da imagem final e corrige CVEs de SO do Alpine
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
+    /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack \
+    /usr/local/bin/pnpm /usr/local/bin/pnpx /root/.cache/node \
+    && apk upgrade --no-cache
+
 WORKDIR /app
 
 ARG NEXT_BASE_PATH

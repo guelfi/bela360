@@ -2,8 +2,8 @@ import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { AdminLogoutButton } from './admin-logout-button';
 
-export default function AdminProtectedLayout({ children }: { children: React.ReactNode }) {
-  const token = cookies().get('admin_accessToken');
+export default async function AdminProtectedLayout({ children }: { children: React.ReactNode }) {
+  const token = (await cookies()).get('admin_accessToken');
 
   if (!token) {
     redirect('/admin/login');
