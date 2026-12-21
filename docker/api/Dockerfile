@@ -95,7 +95,10 @@ FROM node:20-alpine AS production
 WORKDIR /app
 
 # OpenSSL para o Prisma + corrige CVEs de OS
-RUN apk add --no-cache libc6-compat openssl && apk upgrade --no-cache
+# Mude APK_REFRESH para forçar novo apk upgrade quando o cache de build segurar pacotes vulneráveis
+ARG APK_REFRESH=2026-12-21
+RUN echo "apk refresh: ${APK_REFRESH}" \
+    && apk add --no-cache libc6-compat openssl && apk upgrade --no-cache
 
 # Remove toolchain npm/corepack da imagem final
 RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
