@@ -80,7 +80,10 @@ RUN pnpm --filter web build
 FROM base AS production
 
 # Remove toolchain npm/corepack/pnpm da imagem final e corrige CVEs de SO do Alpine
-RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
+# Mude APK_REFRESH para forçar novo apk upgrade quando o cache de build segurar pacotes vulneráveis
+ARG APK_REFRESH=2026-12-21
+RUN echo "apk refresh: ${APK_REFRESH}" \
+    && rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
     /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack \
     /usr/local/bin/pnpm /usr/local/bin/pnpx /root/.cache/node \
     && apk upgrade --no-cache
