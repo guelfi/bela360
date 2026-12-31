@@ -48,6 +48,21 @@ services:
     image: ${IMAGE_API:?digest obrigatorio}
     container_name: bela360-api
     restart: always
+    security_opt:
+      - "no-new-privileges:true"
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - "/tmp:rw,noexec,nosuid,mode=1777,size=64m"
+    mem_limit: 512m
+    cpus: 1.0
+    pids_limit: 128
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     environment:
       - NODE_ENV=production
       - PORT=3001
@@ -78,6 +93,23 @@ services:
     image: ${IMAGE_WEB:?digest obrigatorio}
     container_name: bela360-web
     restart: always
+    security_opt:
+      - "no-new-privileges:true"
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - "/tmp:rw,noexec,nosuid,mode=1777,size=64m"
+      - "/app/apps/web/.next/cache:rw,noexec,nosuid,uid=1001,gid=65533,size=64m"
+      - "/app/apps/web/.next/server/route-cache:rw,noexec,nosuid,uid=1001,gid=65533,size=64m"
+    mem_limit: 512m
+    cpus: 1.0
+    pids_limit: 128
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     environment:
       - NODE_ENV=production
     depends_on:
