@@ -1,5 +1,6 @@
-# CVEs em deps vendored dentro do pacote `prisma` (CLI) e transitivas sem resolucao
-# via pnpm.overrides. Aceitos temporariamente; revisar a cada bump do prisma.
+# CVEs em deps vendored dentro do pacote `prisma` (CLI, 6.19.3) e transitivas sem resolucao
+# via pnpm.overrides. Aceitos temporariamente; weekly-cve-scan.yml alinhado a
+# trivy_ignore_unfixed: true em 2027-01-01. Revisar em 2027-02-01 ou a cada bump do prisma.
 # Extraidos do dry_run 48137169619 (2026-12-08).
 CVE-2026-101898
 CVE-2026-101901
@@ -17,7 +18,3 @@ CVE-2026-44495
 CVE-2026-44496
 CVE-2026-4867
 CVE-2026-90711
-
-# Busybox: excecoes CVE-2026-38754 e CVE-2026-124747 removidas em 21/12/2026.
-# Alpine 3.24 aarch64 publica busybox 1.37.0-r35 e o 3.23 publica 1.37.0-r34.
-# APK_REFRESH forca o apk upgrade a sair do cache do GitHub Actions.
